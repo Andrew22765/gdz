@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "ГДЗ PRO — учебный помощник",
+  "short_name": "ГДЗ PRO",
+  "description": "Помощник для домашних заданий с пошаговым разбором задач.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffbfe",
+  "theme_color": "#6750a4",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

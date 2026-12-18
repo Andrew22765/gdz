@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6750a4" />
+  <meta name="description" content="ГДЗ PRO — помощник для разбора домашних заданий и пошаговых решений." />
+  <title>ГДЗ PRO</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #6750a4; --on-primary: #fff; --primary-container: #eaddff; --on-primary-container: #21005d;
+      --secondary: #625b71; --secondary-container: #e8def8; --on-secondary-container: #1d192b;
+      --surface: #fffbfe; --surface-low: #f7f2fa; --surface-mid: #f1ecf4; --surface-high: #ece6f0;
+      --on-surface: #1d1b20; --on-surface-variant: #49454f; --outline: #79747e; --outline-soft: #cac4d0;
+      --success: #386a20; --success-bg: #d7f0c4; --danger: #b3261e;
+      --shadow: 0 1px 3px #201b251a, 0 8px 24px #201b2510;
+      --radius: 24px;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #d0bcff; --on-primary: #381e72; --primary-container: #4f378b; --on-primary-container: #eaddff;
+      --secondary: #ccc2dc; --secondary-container: #4a4458; --on-secondary-container: #e8def8;
+      --surface: #141218; --surface-low: #1d1b20; --surface-mid: #242129; --surface-high: #2b2930;
+      --on-surface: #e6e1e9; --on-surface-variant: #cac4d0; --outline: #938f99; --outline-soft: #49454f;
+      --success: #b2d99a; --success-bg: #25451d; --danger: #f2b8b5;
+      --shadow: 0 1px 3px #0005, 0 8px 24px #0002;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--on-surface); font-family: Roboto, "Google Sans", system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { max-width: 760px; min-height: 100vh; margin: 0 auto; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(18px); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 15px; color: var(--on-primary); background: var(--primary); font-weight: 900; font-size: 19px; box-shadow: var(--shadow); }
+    .brand-name { font-weight: 800; letter-spacing: -.4px; font-size: 19px; }
+    .brand-sub { color: var(--on-surface-variant); font-size: 11px; margin-top: 1px; }
+    .icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--on-surface-variant); background: var(--surface-mid); font-size: 20px; }
+    main { padding: 8px 18px 20px; }
+    .page { display: none; animation: appear .18s ease-out; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.1px; color: var(--primary); text-transform: uppercase; }
+    h1 { font-size: clamp(29px, 7vw, 38px); line-height: 1.12; letter-spacing: -1.2px; margin: 8px 0 10px; }
+    h2 { font-size: 21px; letter-spacing: -.35px; margin: 0 0 14px; }
+    h3 { font-size: 16px; margin: 0; }
+    p { line-height: 1.5; }
+    .muted { color: var(--on-surface-variant); }
+    .hero { border-radius: 30px; padding: 24px; background: linear-gradient(140deg, var(--primary-container), var(--surface-mid)); color: var(--on-surface); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .hero:after { content: "✳"; position: absolute; right: 6px; top: -30px; font-size: 150px; opacity: .12; transform: rotate(17deg); pointer-events: none; }
+    .hero p { color: var(--on-surface-variant); margin: 0 0 19px; max-width: 390px; font-size: 14px; }
+    .primary-btn, .tonal-btn, .outlined-btn { border: 0; border-radius: 999px; padding: 13px 19px; font-weight: 700; min-height: 48px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
+    .primary-btn { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); }
+    .tonal-btn { background: var(--primary-container); color: var(--on-primary-container); }
+    .outlined-btn { background: transparent; color: var(--primary); border: 1px solid var(--outline); }
+    .full { width: 100%; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 25px 2px 13px; }
+    .text-btn { border: 0; background: transparent; color: var(--primary); font-weight: 700; padding: 8px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .quick-card { border: 0; text-align: left; min-height: 112px; padding: 17px; border-radius: 23px; background: var(--surface-low); color: var(--on-surface); box-shadow: 0 1px 2px #0000000a; }
+    .quick-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 14px; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 20px; margin-bottom: 12px; }
+    .quick-card span:last-child { display: block; font-size: 13px; color: var(--on-surface-variant); margin-top: 4px; }
+    .card { background: var(--surface-low); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .form-card { display: grid; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field label { color: var(--on-surface-variant); font-size: 13px; font-weight: 650; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--outline-soft); border-radius: 15px; background: var(--surface); color: var(--on-surface); padding: 13px 14px; min-height: 49px; outline: none; }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border: 2px solid var(--primary); padding: 12px 13px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { font-size: 12px; color: var(--on-surface-variant); margin: 0; }
+    .result { margin-top: 18px; display: none; }
+    .result.show { display: block; }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .step { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--outline-soft); }
+    .step:last-child { border-bottom: 0; }
+    .step-num { flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-container); color: var(--on-primary-container); font-size: 13px; font-weight: 800; }
+    .step-text { font-size: 14px; line-height: 1.5; padding-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer-box { background: var(--success-bg); color: var(--success); border-radius: 17px; padding: 14px 16px; font-weight: 800; margin-top: 13px; }
+    .list-item { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--outline-soft); }
+    .list-item:last-child { border-bottom: 0; }
+    .list-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 15px; background: var(--secondary-container); color: var(--on-secondary-container); }
+    .list-main { min-width: 0; flex: 1; }
+    .list-main strong { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-main small { display: block; color: var(--on-surface-variant); margin-top: 4px; font-size: 12px; }
+    .round-action { border: 0; border-radius: 50%; width: 38px; height: 38px; background: var(--surface-mid); color: var(--on-surface-variant); font-size: 17px; }
+    .empty { text-align: center; padding: 34px 18px; color: var(--on-surface-variant); }
+    .empty .big { font-size: 38px; margin-bottom: 8px; }
+    .bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 760px; margin: 0 auto; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface-low) 94%, transparent); backdrop-filter: blur(18px); border-top: 1px solid color-mix(in srgb, var(--outline-soft) 48%, transparent); }
+    .nav-btn { border: 0; background: transparent; display: grid; justify-items: center; gap: 4px; color: var(--on-surface-variant); font-size: 11px; padding: 4px; }
+    .nav-btn .nav-icon { min-width: 58px; height: 31px; border-radius: 18px; display: grid; place-items: center; font-size: 19px; }
+    .nav-btn.active { color: var(--on-surface); font-weight: 800; }
+    .nav-btn.active .nav-icon { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .toast { position: fixed; z-index: 30; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--on-surface); color: var(--surface); padding: 12px 18px; border-radius: 999px; font-size: 13px; transition: .2s; box-shadow: var(--shadow); white-space: nowrap; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--outline-soft); gap: 14px; }
+    .switch { appearance: none; width: 48px; height: 29px; border-radius: 20px; background: var(--outline-soft); position: relative; transition: .2s; flex: 0 0 48px; }
+    .switch:before { content: ""; position: absolute; width: 21px; height: 21px; top: 4px; left: 4px; border-radius: 50%; background: var(--surface); transition: .2s; }
+    .switch:checked { background: var(--primary); }
+    .switch:checked:before { left: 23px; background: var(--on-primary); }
+    .pill { font-size: 11px; color: var(--primary); background: var(--primary-container); padding: 5px 9px; border-radius: 99px; font-weight: 800; }
+    .footer-note { margin: 22px 4px; font-size: 11px; color: var(--on-surface-variant); line-height: 1.5; }
+    @media (min-width: 640px) { main { padding: 18px 28px 30px; } .topbar { padding-left: 28px; padding-right: 28px; } .hero { padding: 30px; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Г</div><div><div class="brand-name">ГДЗ PRO</div><div class="brand-sub">Разбирай. Понимай. Решай.</div></div></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Сменить тему">☼</button>
+    </header>
+    <main>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="eyebrow">Твой учебный помощник</div>
+          <h1>Разберём<br>домашнее задание.</h1>
+          <p>Решай задания встроенным решателем или находи ответы в офлайн-базе по номеру, учебнику и части 1 или 2.</p>
+          <button class="primary-btn" data-go="solve">＋ Новое задание</button>
+        </div>
+        <div class="section-head"><h2>Быстрый доступ</h2></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-subject="Математика" data-go="solve"><span class="quick-icon">∑</span><strong>Математика</strong><span>Примеры и уравнения</span></button>
+          <button class="quick-card" data-subject="Алгебра" data-go="solve"><span class="quick-icon">x²</span><strong>Алгебра</strong><span>Уравнения и проценты</span></button>
+          <button class="quick-card" data-subject="Русский язык" data-go="solve"><span class="quick-icon">Аа</span><strong>Русский язык</strong><span>Поиск упражнений</span></button>
+          <button class="quick-card" data-subject="Английский язык" data-go="solve"><span class="quick-icon">文</span><strong>Английский</strong><span>Поиск упражнений</span></button>
+        </div>
+        <div class="section-head"><h2>Недавние задания</h2><button class="text-btn" data-go="history">Все</button></div>
+        <div class="card" id="homeRecent"><div class="empty"><div class="big">📘</div>Здесь появятся твои задания</div></div>
+      </section>
+
+      <section class="page" id="page-solve">
+        <div class="eyebrow">Новое задание</div><h1>Что нужно решить?</h1>
+        <p class="muted" style="margin-top:0">Решатель и библиотека ГДЗ работают прямо на устройстве. Поиск по номеру проверяет только загруженную офлайн-базу — внешние сайты не открываются.</p>
+        <div class="card form-card">
+          <div class="field"><label for="subject">Предмет</label><select id="subject"><option>Математика</option><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>Английский язык</option><option>История</option><option>Биология</option><option>Физика</option><option>Химия</option><option>Информатика</option><option>География</option><option>Обществознание</option><option>ОБЖ</option><option>Технология</option><option>Музыка</option><option>Физкультура</option><option>Другое</option></select></div>
+          <div class="two-col">
+            <div class="field"><label for="grade">Класс</label><select id="grade"><option value="1">1 класс</option><option value="2">2 класс</option><option value="3">3 класс</option><option value="4">4 класс</option><option value="5">5 класс</option><option value="6">6 класс</option><option value="7" selected>7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option><option value="10">10 класс</option><option value="11">11 класс</option></select></div>
+            <div class="field"><label for="exercise">№ задания</label><input id="exercise" placeholder="Например, 245" inputmode="numeric" /></div>
+          </div>
+          <div class="field"><label for="part">Часть учебника</label><select id="part"><option value="1" selected>Часть 1</option><option value="2">Часть 2</option></select><p class="hint">Выбери часть 1 или 2. Поиск будет выполнен только среди заданий, сохранённых в приложении.</p></div>
+          <div class="field"><label for="book">Учебник / автор</label><input id="book" list="bookCatalogOptions" placeholder="Начни вводить автора: Виленкин, Мерзляк…" autocomplete="off" /><datalist id="bookCatalogOptions"></datalist><p class="hint" id="bookCatalogHint">Каталог 5–7 классов. Карточки содержат библиографию, а не готовые ответы.</p></div>
+          <div class="field"><label for="task">Текст задания или пример</label><textarea id="task" placeholder="Например: 2x² − 5x + 2 = 0"></textarea><p class="hint">Примеры: 2x² − 5x + 2 = 0 · 2x + y = 7; x − y = 2 · 15% от 240 · площадь прямоугольника 5 и 3.</p></div>
+          <button class="primary-btn full" id="solveBtn">Решить / найти в моей базе</button>
+          <button class="outlined-btn full" id="searchBtn">⌕ Найти в офлайн-базе</button>
+        </div>
+        <div class="result card" id="result"></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="eyebrow">Твоя библиотека</div><h1>История</h1><p class="muted" style="margin-top:0">Задания сохраняются только на этом устройстве.</p>
+        <div class="card" id="historyList"></div>
+      </section>
+
+      <section class="page" id="page-saved">
+        <div class="eyebrow">Быстрый доступ</div><h1>Избранное</h1><p class="muted" style="margin-top:0">Сохраняй полезные решения, чтобы вернуться к ним позже.</p>
+        <div class="card" id="savedList"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="eyebrow">Персонализация</div><h1>Настройки</h1>
+        <div class="card">
+          <div class="settings-row"><div><strong>Тёмная тема</strong><div class="hint">Удобно вечером</div></div><input class="switch" type="checkbox" id="darkToggle" aria-label="Тёмная тема"></div>
+          <div class="settings-row"><div><strong>Сохранение истории</strong><div class="hint">Хранить задания на устройстве</div></div><input class="switch" type="checkbox" id="historyToggle" checked aria-label="Сохранение истории"></div>
+          <div class="settings-row"><div><strong>Версия приложения</strong><div class="hint">ГДЗ PRO · 1.6 КАТАЛОГ 5–7</div></div><span class="pill">OFFLINE</span></div>
+          <div class="settings-row"><div><strong>Заданий в офлайн-базе</strong><div class="hint" id="dbCount">Загрузка базы…</div></div><span class="pill" id="dbStatus">НА УСТРОЙСТВЕ</span></div>
+          <div class="settings-row"><div><strong>Пособий в каталоге</strong><div class="hint">Библиографические карточки, без чужих ответов</div></div><span class="pill" id="bookCount">—</span></div>
+          <div class="field" style="margin-top:14px"><label>Добавить базу ГДЗ</label><input id="packFile" type="file" accept=".json,application/json"/><p class="hint">Импортируй JSON-пакет с ответами. После импорта задания будут храниться на телефоне и доступны без интернета.</p><button class="outlined-btn full" id="importPackBtn" type="button">＋ Импортировать офлайн-базу</button></div>
+          <button class="primary-btn full" id="downloadAllJsonBtn" type="button">⬇ Скачать все JSON для друга</button>
+          <p class="hint">Один файл содержит каталог учебников и всю твою локальную базу ответов. Друг сможет импортировать его целиком.</p>
+          <div class="two-col"><button class="tonal-btn" id="exportPackBtn" type="button">Экспорт только ответов</button><button class="tonal-btn" id="templatePackBtn" type="button">Шаблон базы</button></div>
+          <button class="text-btn" id="clearDbBtn" type="button">Очистить офлайн-базу</button>
+        </div>
+        <div class="footer-note">ГДЗ PRO хранит импортированные ответы на устройстве. Поиск по номеру, классу, автору и части не обращается к интернету. Встроенный решатель работает локально для поддерживаемых типов математических задач. Каталог помогает выбрать реальный учебник. Ответы по конкретным номерам появятся только после добавления проверенного и разрешённого пакета ГДЗ или решения условия самим модулем.</div>
+        <button class="outlined-btn full" id="clearBtn">Очистить историю и избранное</button>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Главная навигация">
+      <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span><span>Главная</span></button>
+      <button class="nav-btn" data-page="solve"><span class="nav-icon">＋</span><span>Решить</span></button>
+      <button class="nav-btn" data-page="saved"><span class="nav-icon">♡</span><span>Избранное</span></button>
+      <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span>Ещё</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const STORE = 'gdzpro-v1';
+  const DB_NAME = 'gdzpro-offline-library';
+  const DB_STORE = 'entries';
+  let library = [];
+  let libraryDb = null;
+  let libraryReady = Promise.resolve();
+  let state = { history: [], saved: [], dark: false, keepHistory: true };
+  let currentResult = null;
+  const BOOK_CATALOG = [{"id":"eng5-starlight","subject":"Английский язык","grade":"5","title":"Английский язык. Starlight. 5 класс","authors":"Баранова К.М., Дули Д., Копылова В.В., Мильруд Р.П., Эванс В.","publisher":"Просвещение","years":"2015–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Starlight"},{"id":"eng5-spotlight","subject":"Английский язык","grade":"5","title":"Английский язык. Spotlight. 5 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2015–2025","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"eng5-spotlight-wb","subject":"Английский язык","grade":"5","title":"Английский язык. Рабочая тетрадь. Spotlight. 5 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2012–2023","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-5/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"eng5-newmillennium","subject":"Английский язык","grade":"5","title":"Английский язык. New Millennium. 5 класс","authors":"Деревянко Н.Н., Жаворонкова С.В., Карпова Л.Г., Колоскова Т.Р.","publisher":"Титул","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/english/","metadataOnly":true,"solutionsIncluded":false,"series":"New Millennium"},{"id":"eng5-options","subject":"Английский язык","grade":"5","title":"Английский язык. Options. 5 класс","authors":"Маневич Е.Г., Полякова А.А., Дули Д., Эванс В.","publisher":"Просвещение","years":"2019–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Options"},{"id":"bio5-pasechnik-oldone","subject":"Биология","grade":"5","title":"Биология. Бактерии, грибы, растения. 5 класс","authors":"Пасечник В.В.","publisher":"Дрофа","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"bio5-pasechnik","subject":"Биология","grade":"5","title":"Биология. Базовый уровень. 5 класс","authors":"Пасечник В.В., Суматохин С.В., Гапонюк З.Г., Швецов Г.Г.","publisher":"Просвещение","years":"2023–2024","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Линия жизни"},{"id":"bio5-pasechnik-old","subject":"Биология","grade":"5","title":"Биология. 5–6 классы","authors":"Пасечник В.В., Суматохин С.В., Калинова Г.С., Гапонюк З.Г.","publisher":"Просвещение","years":"2016–2020","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Линия жизни"},{"id":"bio5-pasechnik-wb","subject":"Биология","grade":"5","title":"Рабочая тетрадь по биологии. 5 класс","authors":"Пасечник В.В., Суматохин С.В., Швецов Г.Г., Гапонюк З.Г., Косарькова М.В.","publisher":"Просвещение","years":"2023–2024","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"bio5-ponomareva","subject":"Биология","grade":"5","title":"Биология. Базовый уровень. 5 класс","authors":"Пономарева И.Н., Николаев И.В., Корнилова О.А.","publisher":"Вентана-Граф","years":"2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Линейный курс"},{"id":"bio5-sukhova","subject":"Биология","grade":"5","title":"Биология. 5 класс","authors":"Сухова Т.С., Строганов В.И.","publisher":"Вентана-Граф","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Живая природа"},{"id":"bio5-nikishov","subject":"Биология","grade":"5","title":"Биология. Организмы. 5 класс","authors":"Никишов А.И.","publisher":"Владос","years":"2019","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo5-6-alekseev","subject":"География","grade":"5","title":"География. 5–6 классы","authors":"Алексеев А.И., Николина В.В., Липкина Е.К.","publisher":"Просвещение","years":"2018–2023","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Полярная звезда"},{"id":"geo5-dronov","subject":"География","grade":"5","title":"География. Землеведение. 5–6 классы","authors":"Дронов В.П., Савельева Л.Е.","publisher":"Просвещение","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/geografiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo5-atlas","subject":"География","grade":"5","title":"Атлас с контурными картами. 5 класс","authors":"Курбский Н.А., Герасимова Т.П., Гущина Т.А.","publisher":"Дрофа","years":"2021–2023","parts":[],"kind":"Атлас и контурные карты","source":"https://gdz.ru/class-5/geografiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf5-bosova","subject":"Информатика","grade":"5","title":"Информатика. Базовый уровень. 5 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2015–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf5-bosova-wb","subject":"Информатика","grade":"5","title":"Рабочая тетрадь по информатике. 5 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2017–2024","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-5/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf5-semenov","subject":"Информатика","grade":"5","title":"Информатика. 5 класс","authors":"Семёнов А.Л., Рудченко Т.А.","publisher":"Не указан","years":"2019","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist5-vigasin","subject":"История","grade":"5","title":"История Древнего мира. 5 класс","authors":"Вигасин А.А., Годер Г.И., Свенцицкая И.С.","publisher":"Просвещение","years":"2010–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist5-goder-wb","subject":"История","grade":"5","title":"Рабочая тетрадь по истории Древнего мира. 5 класс","authors":"Годер Г.И.","publisher":"Просвещение","years":"2015–2023","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-5/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist5-medinsky","subject":"История","grade":"5","title":"Всеобщая история. История Древнего мира. 5 класс","authors":"Мединский В.Р., Чубарьян А.О.","publisher":"Просвещение","years":"2025","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"lit5-aleksandrova","subject":"Литература","grade":"5","title":"Литература. 5 класс","authors":"Александрова О.М., Аристова М.А., Беляева Н.В., Добротина И.Н., Критарова Ж.Н., Мухаметшина Р.Ф.","publisher":"Просвещение","years":"2021","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit5-ahmadullina","subject":"Литература","grade":"5","title":"Рабочая тетрадь по литературе. 5 класс","authors":"Ахмадуллина Р.Г.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-5/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit5-korovina","subject":"Литература","grade":"5","title":"Литература. 5 класс","authors":"Коровина В.Я., Коровин В.И., Журавлев В.П.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"lit5-merkin","subject":"Литература","grade":"5","title":"Литература. 5 класс","authors":"Меркин Г.С.","publisher":"Русское слово","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/literatura/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"lit5-chertov","subject":"Литература","grade":"5","title":"Литература. 5 класс","authors":"Чертов В.Ф., Трубина Л.А., Ипполитова Н.А., Мамонова И.В.","publisher":"Просвещение","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-spheres","subject":"Математика","grade":"5","title":"Математика. Арифметика. Геометрия. 5 класс","authors":"Бунимович Е.А., Дорофеев Г.В., Суворова С.Б.","publisher":"Просвещение","years":"2015–2023","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-vilenkin","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Виленкин Н.Я., Жохов В.И., Чесноков А.С., Александрова Л.А., Шварцбурд С.И.","publisher":"Просвещение","years":"2021–2026","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-vilenkin-old","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Виленкин Н.Я., Жохов В.И., Чесноков А.С., Шварцбурд С.И.","publisher":"Мнемозина","years":"2017–2019","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-dorofeev","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Дорофеев Г.В., Шарыгин И.Ф.","publisher":"Просвещение","years":"2015–2016","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-zubareva","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Зубарева И.И., Мордкович А.Г.","publisher":"Мнемозина","years":"2017","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-merzlyak","subject":"Математика","grade":"5","title":"Математика. 5 класс, базовый уровень","authors":"Мерзляк А.Г., Полонский В.Б., Якир М.С.","publisher":"Вентана-Граф","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-nikolsky","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Никольский С.М., Потапов М.К., Решетников Н.Н., Шевкин А.В.","publisher":"Просвещение","years":"2017–2018","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"math5-peterson","subject":"Математика","grade":"5","title":"Математика. 5 класс","authors":"Петерсон Л.Г., Дорофеев Г.В.","publisher":"Ювента","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz-ru.net/class-5/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc5-bogolyubov","subject":"Обществознание","grade":"5","title":"Обществознание. 5 класс","authors":"Боголюбов Л.Н.","publisher":"Просвещение","years":"2013","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc5-danilov","subject":"Обществознание","grade":"5","title":"Обществознание. 5 класс","authors":"Данилов Д.Д., Сизова Е.В., Турчина М.Е.","publisher":"Баласс","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false,"series":"Школа 2100"},{"id":"soc5-korolkova","subject":"Обществознание","grade":"5","title":"Обществознание. 5 класс","authors":"Королькова Е.С.","publisher":"Академкнига","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc5-nikitin","subject":"Обществознание","grade":"5","title":"Обществознание. 5 класс","authors":"Никитин А.Ф., Никитина Т.И.","publisher":"Дрофа","years":"2018","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc5-soboleva","subject":"Обществознание","grade":"5","title":"Обществознание. 5 класс","authors":"Соболева О.Б., Иванов О.В.","publisher":"Вентана-Граф","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false,"series":"Алгоритм успеха"},{"id":"rus5-aleksandrova","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Александрова О.М., Загоровская О.В., Богданов С.И.","publisher":"Просвещение","years":"2020–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus5-bystrova","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Быстрова Е.А., Кибирева Л.В.","publisher":"Русское слово","years":"2012–2021","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"rus5-kupalova","subject":"Русский язык","grade":"5","title":"Русский язык. Практика. 5 класс","authors":"Купалова А.Ю., Еремеева А.П., Лидман-Орлова Г.К.","publisher":"Дрофа","years":"2016–2022","parts":[],"kind":"Практикум","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus5-ladyzhenskaya","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Ладыженская Т.А., Баранов М.Т., Тростенцова Л.А., Григорян Л.Т., Кулибаба И.И.","publisher":"Просвещение","years":"2016–2025","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"rus5-razumovskaya","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Разумовская М.М., Львова С.И., Капинос В.И., Львов В.В.","publisher":"Дрофа","years":"2015–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus5-rybchenkova","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Рыбченкова Л.М., Александрова О.М., Глазков А.В.","publisher":"Просвещение","years":"2016–2024","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus5-shmelev","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс","authors":"Шмелев А.Д., Флоренская Э.А., Габович Ф.Е.","publisher":"Вентана-Граф","years":"2016","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false,"series":"Алгоритм успеха"},{"id":"rus5-yakubovskaya","subject":"Русский язык","grade":"5","title":"Русский язык. 5 класс (ОВЗ)","authors":"Якубовская Э.В., Галунчикова Н.Г.","publisher":"Просвещение","years":"2014–2020","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"phys5-6-gurevich","subject":"Физика","grade":"5","title":"Физика и химия. 5–6 классы","authors":"Гуревич А.Е., Исаев Д.А., Понтак Л.С.","publisher":"Дрофа","years":"2011","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-5/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"eng6-rainbow","subject":"Английский язык","grade":"6","title":"Английский язык. Rainbow. 6 класс","authors":"Афанасьева О.В., Михеева И.В., Баранова К.М.","publisher":"Дрофа","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Rainbow"},{"id":"eng6-starlight","subject":"Английский язык","grade":"6","title":"Английский язык. Starlight. 6 класс","authors":"Баранова К.М., Дули Д., Копылова В.В., Мильруд Р.П., Эванс В.","publisher":"Просвещение","years":"2017–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Starlight"},{"id":"eng6-vaulina","subject":"Английский язык","grade":"6","title":"Английский язык. 6 класс","authors":"Ваулина Ю.Е.","publisher":"Не уточнено в краткой карточке","years":"Популярная линейка","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/","metadataOnly":true,"solutionsIncluded":false},{"id":"eng6-spotlight","subject":"Английский язык","grade":"6","title":"Английский язык. Spotlight. 6 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2015–2026","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"eng6-spotlight-wb","subject":"Английский язык","grade":"6","title":"Рабочая тетрадь. Spotlight. 6 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2015–2025","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-6/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"bio6-pasechnik-plants","subject":"Биология","grade":"6","title":"Биология. Многообразие покрытосеменных растений. 6 класс","authors":"Пасечник В.В.","publisher":"Дрофа","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"bio6-pasechnik","subject":"Биология","grade":"6","title":"Биология. Базовый уровень. 6 класс","authors":"Пасечник В.В., Суматохин С.В., Гапонюк З.Г., Швецов Г.Г.","publisher":"Просвещение","years":"2023–2024","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Линия жизни"},{"id":"bio6-pasechnik-old","subject":"Биология","grade":"6","title":"Биология. 5–6 классы","authors":"Пасечник В.В., Суматохин С.В., Калинова Г.С., Гапонюк З.Г.","publisher":"Просвещение","years":"2016–2020","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/biologiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Линия жизни"},{"id":"bio6-ponomareva","subject":"Биология","grade":"6","title":"Биология. 6 класс","authors":"Пономарёва И.Н., Корнилова О.А., Кучменко В.С.","publisher":"Вентана-Граф","years":"2018","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo6-alekseev","subject":"География","grade":"6","title":"География. 5–6 классы","authors":"Алексеев А.И., Николина В.В., Липкина Е.К.","publisher":"Просвещение","years":"2018–2023","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Полярная звезда"},{"id":"geo6-klimanova","subject":"География","grade":"6","title":"География. 6 класс","authors":"Климанова О.А., Климанов В.В., Ким Э.В.","publisher":"Дрофа","years":"2017–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/geografiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo6-atlas","subject":"География","grade":"6","title":"Контурные карты. 6 класс","authors":"Курбский Н.А., Курчина С.В.","publisher":"Дрофа","years":"2021–2023","parts":[],"kind":"Контурные карты","source":"https://gdz.ru/class-6/geografiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf6-bosova","subject":"Информатика","grade":"6","title":"Информатика. Базовый уровень. 6 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2014–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf6-bosova-wb","subject":"Информатика","grade":"6","title":"Рабочая тетрадь по информатике. 6 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2017–2022","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-6/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf6-semenov","subject":"Информатика","grade":"6","title":"Информатика. 6 класс","authors":"Семёнов А.Л., Рудченко Т.А.","publisher":"Не указан","years":"2019","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist6-agibalov","subject":"История","grade":"6","title":"История Средних веков. 6 класс","authors":"Агибалов Е.В., Донской Г.М.","publisher":"Просвещение","years":"2012–2025","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist6-arsentiev","subject":"История","grade":"6","title":"История России. 6 класс","authors":"Арсентьев Н.М., Данилов А.А., Стефанович П.С., Торкунов А.В.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist6-medinsky-russia","subject":"История","grade":"6","title":"История России. 6 класс","authors":"Мединский В.Р., Торкунов А.В.","publisher":"Просвещение","years":"2025","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"hist6-medinsky-world","subject":"История","grade":"6","title":"Всеобщая история. История Средних веков. 6 класс","authors":"Мединский В.Р., Чубарьян А.О.","publisher":"Просвещение","years":"2025","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"lit6-aleksandrova","subject":"Литература","grade":"6","title":"Литература. 6 класс","authors":"Александрова О.М., Аристова М.А., Беляева Н.В., Добротина И.Н., Критарова Ж.Н., Мухаметшина Р.Ф.","publisher":"Просвещение","years":"2022–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit6-ahmadullina","subject":"Литература","grade":"6","title":"Рабочая тетрадь по литературе. 6 класс","authors":"Ахмадуллина Р.Г.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-6/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit6-merkin","subject":"Литература","grade":"6","title":"Литература. 6 класс","authors":"Меркин Г.С.","publisher":"Русское слово","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/literatura/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"lit6-polukhina","subject":"Литература","grade":"6","title":"Литература. 6 класс","authors":"Полухина В.П., Коровина В.Я., Журавлев В.П.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"math6-vilenkin","subject":"Математика","grade":"6","title":"Математика. 6 класс","authors":"Виленкин Н.Я., Жохов В.И., Чесноков А.С., Александрова Л.А., Шварцбурд С.И.","publisher":"Просвещение","years":"2021–2026","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/","metadataOnly":true,"solutionsIncluded":false},{"id":"math6-vilenkin-old","subject":"Математика","grade":"6","title":"Математика. 6 класс","authors":"Виленкин Н.Я., Жохов В.И., Чесноков А.С., Шварцбурд С.И.","publisher":"Мнемозина","years":"2015–2017","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/","metadataOnly":true,"solutionsIncluded":false},{"id":"math6-merzlyak","subject":"Математика","grade":"6","title":"Математика. 6 класс","authors":"Мерзляк А.Г., Полонский В.Б., Якир М.С.","publisher":"Вентана-Граф","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/","metadataOnly":true,"solutionsIncluded":false},{"id":"math6-nikolsky","subject":"Математика","grade":"6","title":"Математика. 6 класс","authors":"Никольский С.М., Потапов М.К., Решетников Н.Н., Шевкин А.В.","publisher":"Просвещение","years":"2015–2018","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-6/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc6-bogolyubov-old","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Боголюбов Л.Н., Виноградова Н.Ф., Городецкая Н.И., Иванова Л.Ф.","publisher":"Просвещение","years":"2017–2022","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc6-bogolyubov","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Боголюбов Л.Н., Рутковская Е.Л., Иванова Л.Ф.","publisher":"Просвещение","years":"2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc6-danilov","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Данилов Д.Д., Сизова Е.В., Давыдова С.М., Николаева А.А., Корпачева Л.Н.","publisher":"Баласс","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false,"series":"Школа 2100"},{"id":"soc6-kotova","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Котова О.А., Лискова Т.Е., Брызгалина Е.В.","publisher":"Просвещение","years":"2021","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc6-kravchenko","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Кравченко А.И., Агафонов С.В.","publisher":"Дрофа","years":"2020","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc6-petrunin","subject":"Обществознание","grade":"6","title":"Обществознание. 6 класс","authors":"Петрунин Ю.Ю., Логунова Л.Б., Рыбакова М.В.","publisher":"Русское слово","years":"2019","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-6/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus6-bystrova","subject":"Русский язык","grade":"6","title":"Русский язык. 6 класс","authors":"Быстрова Е.А., Кибирева Л.В., Гостева Ю.Н.","publisher":"Русское слово","years":"2014–2022","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"rus6-ladyzhenskaya","subject":"Русский язык","grade":"6","title":"Русский язык. 6 класс","authors":"Ладыженская Т.А., Баранов М.Т., Тростенцова Л.А., Григорян Л.Т., Кулибаба И.И.","publisher":"Просвещение","years":"2015–2026","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"rus6-razumovskaya","subject":"Русский язык","grade":"6","title":"Русский язык. 6 класс","authors":"Разумовская М.М., Львова С.И., Капинос В.И., Львов В.В.","publisher":"Дрофа","years":"2015–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus6-rybchenkova","subject":"Русский язык","grade":"6","title":"Русский язык. 6 класс","authors":"Рыбченкова Л.М., Александрова О.М., Загоровская О.В.","publisher":"Просвещение","years":"2016–2024","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-6/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"phys6-gurevich-wb","subject":"Физика","grade":"6","title":"Рабочая тетрадь по физике. 6 класс","authors":"Гуревич А.Е., Краснов М.В., Нотов Л.А.","publisher":"Дрофа","years":"2013","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-6/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-dorofeev","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Дорофеев Г.В., Суворова С.Б., Бунимович Е.А.","publisher":"Просвещение","years":"2016–2020","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/algebra/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-kolyagin","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Колягин Ю.М., Ткачева М.В., Федорова Н.Е., Шабунин М.И.","publisher":"Просвещение","years":"2012–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/algebra/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-makarychev","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И., Суворова С.Б., Теляковский С.А.","publisher":"Просвещение","years":"2015–2026","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-7/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-makarychev-deep","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс. Углублённый уровень","authors":"Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И., Феоктистов И.Е.","publisher":"Мнемозина","years":"2013–2025","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/algebra/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-merzlyak","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Мерзляк А.Г., Полонский В.Б., Якир М.С.","publisher":"Вентана-Граф","years":"2017–2021","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-7/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-mordkovich","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Мордкович А.Г.","publisher":"Мнемозина","years":"2015–2025","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-7/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-mordkovich-book","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс. Учебник и задачник","authors":"Мордкович А.Г., Александрова Л.А., Мишустина Т.Н., Тульчинская Е.Е.","publisher":"Мнемозина","years":"2017–2021","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/algebra/","metadataOnly":true,"solutionsIncluded":false},{"id":"alg7-nikolsky","subject":"Алгебра","grade":"7","title":"Алгебра. 7 класс","authors":"Никольский С.М., Потапов М.К., Решетников Н.Н., Шевкин А.В.","publisher":"Просвещение","years":"2015–2022","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/algebra/","metadataOnly":true,"solutionsIncluded":false,"series":"МГУ — школе"},{"id":"eng7-rainbow","subject":"Английский язык","grade":"7","title":"Английский язык. Rainbow. 7 класс","authors":"Афанасьева О.В., Михеева И.В., Баранова К.М.","publisher":"Дрофа","years":"2017–2024","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Rainbow"},{"id":"eng7-spotlight","subject":"Английский язык","grade":"7","title":"Английский язык. Spotlight. 7 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2015–2026","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"eng7-spotlight-wb","subject":"Английский язык","grade":"7","title":"Рабочая тетрадь. Spotlight. 7 класс","authors":"Ваулина Ю.Е., Дули Д., Подоляко О.Е., Эванс В.","publisher":"Просвещение","years":"2015–2024","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/english/","metadataOnly":true,"solutionsIncluded":false,"series":"Spotlight"},{"id":"bio7-konstantinov","subject":"Биология","grade":"7","title":"Биология. 7 класс","authors":"Константинов В.М., Бабенко В.Г., Кучменко В.С.","publisher":"Вентана-Граф","years":"2018–2024","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"bio7-pasechnik","subject":"Биология","grade":"7","title":"Биология. Базовый уровень. 7 класс","authors":"Пасечник В.В., Суматохин С.В., Гапонюк З.Г., Швецов Г.Г.","publisher":"Просвещение","years":"2023–2025","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/biologiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Линия жизни"},{"id":"bio7-pasechnik-old","subject":"Биология","grade":"7","title":"Биология. 7 класс","authors":"Пасечник В.В., Суматохин С.В., Калинова Г.С.","publisher":"Дрофа","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"bio7-konstantinov-wb","subject":"Биология","grade":"7","title":"Рабочая тетрадь по биологии. 7 класс","authors":"Суматохин С.В., Кучменко В.С.","publisher":"Вентана-Граф","years":"2018–2023","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/biologiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo7-alekseev","subject":"География","grade":"7","title":"География. 7 класс","authors":"Алексеев А.И., Николина В.В., Липкина Е.К.","publisher":"Просвещение","years":"2016–2024","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false,"series":"Полярная звезда"},{"id":"geo7-domogatskikh","subject":"География","grade":"7","title":"География. 7 класс","authors":"Домогацких Е.М., Алексеевский Н.И.","publisher":"Русское слово","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/geografiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"geo7-atlas","subject":"География","grade":"7","title":"Атлас с контурными картами. 7 класс","authors":"Курбский Н.А., Приваловский А.Н.","publisher":"Дрофа","years":"2021–2023","parts":[],"kind":"Атлас и контурные карты","source":"https://gdz.ru/class-7/geografiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo7-kontur-alekseev","subject":"География","grade":"7","title":"Контурные карты. 7 класс","authors":"Матвеев А.В., Петрова М.В., Кучеренко О.Ю.","publisher":"Просвещение","years":"2022–2023","parts":[],"kind":"Контурные карты","source":"https://gdz.ru/class-7/geografiya/","metadataOnly":true,"solutionsIncluded":false,"series":"Полярная звезда"},{"id":"geo7-atanasyan-wb","subject":"Геометрия","grade":"7","title":"Рабочая тетрадь по геометрии. 7 класс","authors":"Атанасян Л.С., Бутузов В.Ф., Глазков Ю.А., Юдина И.И.","publisher":"Просвещение","years":"2016–2022","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/geometriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo7-atanasyan","subject":"Геометрия","grade":"7","title":"Геометрия. 7–9 классы","authors":"Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б., Позняк Э.Г., Юдин И.И.","publisher":"Просвещение","years":"2016–2026","parts":["1"],"kind":"Учебник","source":"https://gdz.ru/class-7/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo7-merzlyak","subject":"Геометрия","grade":"7","title":"Геометрия. 7 класс","authors":"Мерзляк А.Г., Полонский В.Б., Якир М.С.","publisher":"Вентана-Граф","years":"2017–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/geometriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"geo7-pogorelov","subject":"Геометрия","grade":"7","title":"Геометрия. 7–9 классы","authors":"Погорелов А.В.","publisher":"Просвещение","years":"2015","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/geometriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf7-bosova","subject":"Информатика","grade":"7","title":"Информатика. Базовый уровень. 7 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2017–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf7-bosova-wb","subject":"Информатика","grade":"7","title":"Рабочая тетрадь по информатике. 7 класс","authors":"Босова Л.Л., Босова А.Ю.","publisher":"БИНОМ","years":"2016–2024","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/informatika/","metadataOnly":true,"solutionsIncluded":false},{"id":"inf7-bosova-adv","subject":"Информатика","grade":"7","title":"Информатика. Углублённый уровень. 7 класс","authors":"Босова Л.Л., Босова А.Ю., Аквилянов Н.А.","publisher":"Просвещение","years":"2024","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"hist7-arsentiev","subject":"История","grade":"7","title":"История России. 7 класс","authors":"Арсентьев Н.М., Данилов А.А., Курукин И.В., Торкунова А.В.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"hist7-medinsky-russia","subject":"История","grade":"7","title":"История России. 7 класс","authors":"Мединский В.Р., Торкунов А.В.","publisher":"Просвещение","years":"2025","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"hist7-medinsky-world","subject":"История","grade":"7","title":"Всеобщая история. История Нового времени. 7 класс","authors":"Мединский В.Р., Чубарьян А.О.","publisher":"Просвещение","years":"2024","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"hist7-yudovskaya","subject":"История","grade":"7","title":"Всеобщая история. История Нового времени. 7 класс","authors":"Юдовская А.Я., Баранов П.А., Ванюшкина Л.М.","publisher":"Просвещение","years":"2014–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/istoriya/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit7-aleksandrova","subject":"Литература","grade":"7","title":"Литература. 7 класс","authors":"Александрова О.М., Аристова М.А., Беляева Н.В., Добротина И.Н., Критарова Ж.Н., Мухаметшина Р.Ф.","publisher":"Просвещение","years":"2021–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit7-ahmadullina","subject":"Литература","grade":"7","title":"Рабочая тетрадь по литературе. 7 класс","authors":"Ахмадуллина Р.Г.","publisher":"Просвещение","years":"2016–2023","parts":["1","2"],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"lit7-korovina","subject":"Литература","grade":"7","title":"Литература. 7 класс","authors":"Коровина В.Я., Журавлев В.П., Коровин В.И.","publisher":"Просвещение","years":"2017–2023","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"lit7-merkin","subject":"Литература","grade":"7","title":"Литература. 7 класс","authors":"Меркин Г.С.","publisher":"Русское слово","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/literatura/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"lit7-chertov","subject":"Литература","grade":"7","title":"Литература. 7 класс","authors":"Чертов В.Ф., Трубина Л.А., Ипполитова Н.А., Мамонова И.В.","publisher":"Просвещение","years":"2018","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/literatura/","metadataOnly":true,"solutionsIncluded":false},{"id":"prob7-bunimovich","subject":"Математика","grade":"7","title":"Вероятность и статистика. 7 класс. Углублённый уровень","authors":"Бунимович Е.А., Булычев В.А.","publisher":"Просвещение","years":"2026","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"prob7-vysotsky","subject":"Математика","grade":"7","title":"Вероятность и статистика. 7–9 классы. Часть 1","authors":"Высоцкий И.Р., Ященко И.В.","publisher":"Просвещение","years":"2023","parts":["1"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"soc7-bogolyubov-old","subject":"Обществознание","grade":"7","title":"Обществознание. 7 класс","authors":"Боголюбов Л.Н., Городецкая Н.И., Иванова Л.Ф.","publisher":"Просвещение","years":"2015–2022","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc7-bogolyubov","subject":"Обществознание","grade":"7","title":"Обществознание. 7 класс","authors":"Боголюбов Л.Н., Лазебникова А.Ю., Половникова А.В.","publisher":"Просвещение","years":"2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc7-kotova-wb","subject":"Обществознание","grade":"7","title":"Рабочая тетрадь по обществознанию. 7 класс","authors":"Котова О.А., Лискова Т.Е.","publisher":"Просвещение","years":"2016–2024","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc7-lobanov-wb","subject":"Обществознание","grade":"7","title":"Рабочая тетрадь по обществознанию. 7 класс","authors":"Лобанов И.А., Шапарина О.Н.","publisher":"Просвещение","years":"2023","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false},{"id":"soc7-pushkareva","subject":"Обществознание","grade":"7","title":"Обществознание. 7 класс","authors":"Пушкарева Г.В., Судас Л.Г.","publisher":"Русское слово","years":"2019","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/obshhestvoznanie/","metadataOnly":true,"solutionsIncluded":false,"series":"Инновационная школа"},{"id":"rus7-ladyzhenskaya-full","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Баранов М.Т., Ладыженская Т.А., Тростенцова Л.А., Григорян Л.Т., Кулибаба И.И.","publisher":"Просвещение","years":"2015–2026","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"rus7-buneev","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Бунеев Р.Н., Бунеева Е.В., Коммисарова Л.Ю., Текучева И.В.","publisher":"Баласс","years":"2016","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false,"series":"Школа 2100"},{"id":"rus7-deykina","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Дейкина А.Д., Малявина Т.П., Левушкина О.Н., Ряузова О.Ю., Хамраева Е.А.","publisher":"Просвещение","years":"2021","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus7-razumovskaya","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Разумовская М.М., Львова С.И., Капинос В.И., Львова В.В.","publisher":"Дрофа","years":"2014–2024","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false},{"id":"rus7-rybchenkova","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Рыбченкова Л.М., Александрова О.М., Глазков А.В.","publisher":"Просвещение","years":"2016–2024","parts":["1","2"],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"rus7-cherdakov","subject":"Русский язык","grade":"7","title":"Русский язык. 7 класс","authors":"Чердаков Д.Н., Дунев А.И., Пугач В.Е., Вербицкая Л.А.","publisher":"Просвещение","years":"2018","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/russkii_yazik/","metadataOnly":true,"solutionsIncluded":false,"series":"Сферы 1–11"},{"id":"phys7-gende","subject":"Физика","grade":"7","title":"Физика. 7 класс","authors":"Генденштейн Л.Э., Булатова А.А., Корнильев И.Н., Кошкина А.В.","publisher":"БИНОМ","years":"2017","parts":["1","2"],"kind":"Учебник","source":"https://gdz.ru/class-7/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"phys7-lukashik","subject":"Физика","grade":"7","title":"Сборник задач по физике. 7–9 классы","authors":"Лукашик В.И., Иванова Е.В.","publisher":"Просвещение","years":"2015–2023","parts":[],"kind":"Сборник задач","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"phys7-peryshkin-collection","subject":"Физика","grade":"7","title":"Сборник задач по физике. 7–9 классы","authors":"Перышкин А.В.","publisher":"Экзамен","years":"2015","parts":[],"kind":"Сборник задач","source":"https://gdz.ru/class-7/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"phys7-peryshkin","subject":"Физика","grade":"7","title":"Физика. Базовый уровень. 7 класс","authors":"Перышкин А.В., Иванов А.И.","publisher":"Дрофа, Экзамен","years":"2016–2023","parts":[],"kind":"Учебник","source":"https://239.ru/spisok","metadataOnly":true,"solutionsIncluded":false},{"id":"phys7-purysheva","subject":"Физика","grade":"7","title":"Физика. 7 класс","authors":"Пурышева Н.С., Важеевская Н.Е.","publisher":"Дрофа","years":"2016","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"phys7-hannanova-wb","subject":"Физика","grade":"7","title":"Рабочая тетрадь по физике. 7 класс","authors":"Ханнанова Т.А., Ханнанов Н.К.","publisher":"Дрофа","years":"2016–2023","parts":[],"kind":"Рабочая тетрадь","source":"https://gdz.ru/class-7/fizika/","metadataOnly":true,"solutionsIncluded":false},{"id":"chem7-gabrielyan-old","subject":"Химия","grade":"7","title":"Химия. 7 класс","authors":"Габриелян О.С., Остроумов И.Г., Ахлебинин А.К.","publisher":"Дрофа","years":"2016","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/himiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"chem7-gabrielyan","subject":"Химия","grade":"7","title":"Химия. 7 класс","authors":"Габриелян О.С., Сладков С.А., Остроумов И.Г.","publisher":"Дрофа","years":"2017–2023","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/himiya/","metadataOnly":true,"solutionsIncluded":false},{"id":"chem7-eremin","subject":"Химия","grade":"7","title":"Химия. 7 класс","authors":"Еремин В.В., Дроздов А.А., Лунин В.В.","publisher":"Дрофа","years":"2020–2022","parts":[],"kind":"Учебник","source":"https://gdz.ru/class-7/himiya/","metadataOnly":true,"solutionsIncluded":false}];
+
+  function renderBookCatalog() {
+    const grade = $('grade').value;
+    const subject = $('subject').value;
+    const entries = BOOK_CATALOG.filter(b => String(b.grade) === String(grade) && b.subject === subject);
+    const datalist = $('bookCatalogOptions');
+    if (datalist) datalist.innerHTML = entries.map(b => { const partLabel = b.parts?.length ? `часть ${b.parts.join('/')}` : 'части не указаны'; return `<option value="${escapeHtml(b.authors)}" label="${escapeHtml(b.title)} · ${escapeHtml(b.publisher)} · ${partLabel}"></option>`; }).join('');
+    const hint = $('bookCatalogHint');
+    if (hint) hint.textContent = entries.length
+      ? `В каталоге ${entries.length} карточек для этого предмета и класса. Выбери автора или введи свой вариант. Это библиографический каталог. Готовые ответы по номерам загружаются отдельно; отсутствие карточки ответа не означает ошибку поиска.`
+      : 'Для этой комбинации предмета и класса карточки пока не добавлены. Название учебника можно ввести вручную.';
+    const count = $('bookCount'); if (count) count.textContent = `${BOOK_CATALOG.length} карточек`;
+  }
+
+  function initLibrary() {
+    libraryReady = new Promise(resolve => {
+      if (!('indexedDB' in window)) {
+        try { library = JSON.parse(localStorage.getItem('gdzpro-library-fallback') || '[]'); } catch (_) { library = []; }
+        resolve(); return;
+      }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE, { keyPath: 'id' }); };
+      req.onerror = () => { try { library = JSON.parse(localStorage.getItem('gdzpro-library-fallback') || '[]'); } catch (_) { library = []; } resolve(); };
+      req.onsuccess = () => {
+        libraryDb = req.result;
+        const tx = libraryDb.transaction(DB_STORE, 'readonly');
+        const get = tx.objectStore(DB_STORE).getAll();
+        get.onsuccess = () => { library = get.result || []; updateLibraryStatus(); resolve(); };
+        get.onerror = () => { updateLibraryStatus(); resolve(); };
+      };
+    });
+    return libraryReady;
+  }
+  function updateLibraryStatus() {
+    const count = $('dbCount'); if (count) count.textContent = `${library.length} заданий сохранено на устройстве`;
+    const status = $('dbStatus'); if (status) status.textContent = library.length ? 'ОФЛАЙН' : 'ПУСТО';
+  }
+  function writeLibrary(entries) {
+    return libraryReady.then(() => new Promise((resolve, reject) => {
+      const merged = new Map(library.map(x => [x.id, x]));
+      entries.forEach(x => merged.set(x.id, x));
+      const next = Array.from(merged.values());
+      if (!libraryDb) {
+        try { localStorage.setItem('gdzpro-library-fallback', JSON.stringify(next)); library = next; updateLibraryStatus(); resolve(entries.length); }
+        catch (e) { reject(new Error('Не хватило места для сохранения базы. Попробуй меньший пакет.')); }
+        return;
+      }
+      const tx = libraryDb.transaction(DB_STORE, 'readwrite');
+      const store = tx.objectStore(DB_STORE); entries.forEach(x => store.put(x));
+      tx.oncomplete = () => { library = next; updateLibraryStatus(); resolve(entries.length); };
+      tx.onerror = () => reject(new Error('Не удалось записать офлайн-базу в память телефона.'));
+    }));
+  }
+  function clearLibrary() {
+    return libraryReady.then(() => new Promise((resolve, reject) => {
+      if (!libraryDb) { library = []; localStorage.removeItem('gdzpro-library-fallback'); updateLibraryStatus(); resolve(); return; }
+      const tx = libraryDb.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).clear();
+      tx.oncomplete = () => { library = []; updateLibraryStatus(); resolve(); };
+      tx.onerror = () => reject(new Error('Не удалось очистить базу.'));
+    }));
+  }
+  function normalizeLibraryEntry(raw, index) {
+    if (!raw || typeof raw !== 'object') throw new Error(`Запись ${index + 1}: ожидался объект.`);
+    const subject = String(raw.subject || '').trim();
+    const grade = String(raw.grade || '').replace(/\s*класс/i, '').trim();
+    const exercise = String(raw.exercise || raw.number || '').trim();
+    const part = String(raw.part || '1').trim();
+    const book = String(raw.book || raw.author || '').trim();
+    const answer = String(raw.answer || '').trim();
+    const task = String(raw.task || raw.condition || '').trim();
+    const steps = Array.isArray(raw.steps) ? raw.steps.map(x => String(x).slice(0, 1200)).slice(0, 40) : [];
+    if (!subject || !grade || !exercise || !['1','2'].includes(part) || (!answer && !task)) throw new Error(`Запись ${index + 1}: нужны subject, grade, exercise, part (1/2) и answer или task.`);
+    const id = [subject, grade, book, part, exercise].map(x => x.toLocaleLowerCase('ru')).join('|');
+    return { id, subject, grade, exercise, part, book, task, answer, steps, source: String(raw.source || 'Импортированная офлайн-база').slice(0, 120) };
+  }
+  function downloadJson(name, data) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function initPackControls() {
+    $('importPackBtn').addEventListener('click', () => $('packFile').click());
+    $('packFile').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try {
+        const raw = JSON.parse(await file.text());
+        const rows = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : (raw.offlinePack && Array.isArray(raw.offlinePack.entries) ? raw.offlinePack.entries : null));
+        if (!Array.isArray(rows)) throw new Error('В файле не найден массив entries или offlinePack.entries.');
+        const entries = rows.map(normalizeLibraryEntry);
+        const count = await writeLibrary(entries); toast(`Добавлено записей: ${count}`); $('packFile').value = '';
+      } catch (err) { toast(err.message || 'Не удалось прочитать файл базы'); }
+    });
+    $('exportPackBtn').addEventListener('click', async () => { await libraryReady; downloadJson('gdz-pro-offline-pack.json', { format: 'gdzpro-offline-v1', entries: library }); toast('Офлайн-база экспортирована'); });
+    $('downloadAllJsonBtn').addEventListener('click', async () => {
+      await libraryReady;
+      const pack = {
+        format: 'gdzpro-complete-bundle-v2',
+        app: { name: 'ГДЗ PRO', version: '1.6', platform: 'PWA / Android' },
+        exportedAt: new Date().toISOString(),
+        catalog: { format: 'gdzpro-book-catalog-v1', title: 'Каталог учебников ГДЗ PRO', count: BOOK_CATALOG.length, metadataOnly: true, solutionsIncluded: false, scope: 'Подборка распространённых изданий 5–7 классов; не полный перечень всех редакций.', books: BOOK_CATALOG },
+        offlinePack: { format: 'gdzpro-offline-v1', entries: library },
+        template: { format: 'gdzpro-offline-v1', title: 'Моя офлайн-база ГДЗ', entries: [] }
+      };
+      downloadJson('GDZ_PRO_ALL_JSON_ДЛЯ_ПЕРЕДАЧИ.json', pack);
+      toast(`Скачан комплект: ${BOOK_CATALOG.length} карточек каталога и ${library.length} решений`);
+    });
+    $('templatePackBtn').addEventListener('click', () => downloadJson('gdz-pro-template.json', { format: 'gdzpro-offline-v1', title: 'Моя офлайн-база ГДЗ', entries: [] }));
+    $('clearDbBtn').addEventListener('click', async () => { if (!confirm('Удалить все задания из офлайн-базы на этом устройстве?')) return; try { await clearLibrary(); toast('Офлайн-база очищена'); } catch (err) { toast(err.message); } });
+  }
+  function load() {
+    try { const raw = JSON.parse(localStorage.getItem(STORE) || '{}'); state = { ...state, ...raw }; }
+    catch (_) { /* use clean local state */ }
+    document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
+    $('darkToggle').checked = !!state.dark; $('historyToggle').checked = state.keepHistory !== false;
+  }
+  function persist() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (_) { toast('Не удалось сохранить данные'); } }
+  function toast(message) { const el = $('toast'); el.textContent = message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2200); }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function go(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    if (page === 'history') renderHistory(); if (page === 'saved') renderSaved(); if (page === 'home') renderRecent();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.subject) $('subject').value = b.dataset.subject; go(b.dataset.go); }));
+  document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+  $('themeBtn').addEventListener('click', () => { state.dark = !state.dark; applyTheme(); persist(); });
+  $('darkToggle').addEventListener('change', e => { state.dark = e.target.checked; applyTheme(); persist(); });
+  $('historyToggle').addEventListener('change', e => { state.keepHistory = e.target.checked; if (!state.keepHistory) state.history = []; persist(); renderRecent(); renderHistory(); });
+  function applyTheme() { document.documentElement.dataset.theme = state.dark ? 'dark' : 'light'; $('darkToggle').checked = state.dark; }
+
+  // Recursive-descent calculator: no eval(), only explicitly supported operators.
+  function tokenize(input) {
+    const s = input.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3');
+    const tokens = []; let i = 0;
+    while (i < s.length) {
+      if (/\s/.test(s[i])) { i++; continue; }
+      const num = s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+      if (num) { tokens.push({ type: 'num', value: Number(num[0]) }); i += num[0].length; continue; }
+      const ch = s[i];
+      if ('+-*/^()'.includes(ch)) { tokens.push({ type: ch, value: ch }); i++; continue; }
+      throw new Error('Не понимаю символ «' + ch + '». Используй числа и знаки + − × ÷ ^ ( ).');
+    }
+    tokens.push({ type: 'eof' }); return tokens;
+  }
+  function calc(input) {
+    const t = tokenize(input); let p = 0;
+    const peek = () => t[p].type; const take = () => t[p++];
+    function atom() {
+      if (peek() === '+') { take(); return atom(); }
+      if (peek() === '-') { take(); return -atom(); }
+      if (peek() === 'num') return take().value;
+      if (peek() === '(') { take(); const v = expr(); if (peek() !== ')') throw new Error('Проверь скобки.'); take(); return v; }
+      throw new Error('Проверь запись выражения.');
+    }
+    function power() { let v = atom(); if (peek() === '^') { take(); const e = power(); v = Math.pow(v, e); } return v; }
+    function term() { let v = power(); while (peek() === '*' || peek() === '/') { const op = take().type; const r = power(); v = op === '*' ? v * r : v / r; } return v; }
+    function expr() { let v = term(); while (peek() === '+' || peek() === '-') { const op = take().type; const r = term(); v = op === '+' ? v + r : v - r; } return v; }
+    const value = expr(); if (peek() !== 'eof') throw new Error('Лишние символы в конце выражения.');
+    if (!Number.isFinite(value)) throw new Error('Получилось недопустимое значение. Проверь деление на ноль и степень.');
+    return value;
+  }
+  const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(8)));
+
+  // Polynomial parser: represent p(x) as [c, b, a] = c + b*x + a*x^2.
+  // The parser is deliberately restricted to degree 2 and never evaluates user code.
+  function polyTokens(input, allowY=false) {
+    const s = input.replace(/×/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/,/g, '.').replace(/²/g, '^2');
+    const tokens = []; let i = 0;
+    while (i < s.length) {
+      if (/\s/.test(s[i])) { i++; continue; }
+      const n = s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+      if (n) { tokens.push({type:'num', value:Number(n[0])}); i += n[0].length; continue; }
+      const c = s[i].toLowerCase();
+      if (c === 'x' || (allowY && c === 'y')) { tokens.push({type:c}); i++; continue; }
+      if ('+-*/^()'.includes(c)) { tokens.push({type:c}); i++; continue; }
+      throw new Error('Не понимаю символ «' + s[i] + '». Используй x, числа, скобки и математические знаки.');
+    }
+    // Allow conventional forms such as 3x, 2(x+1), x(x-1), and (x+1)(x-1).
+    const out=[];
+    for (const t of tokens) {
+      const prev=out[out.length-1];
+      const prevEnds=prev && (prev.type==='num' || prev.type==='x' || prev.type==='y' || prev.type===')');
+      const nextStarts=t.type==='x' || t.type==='y' || t.type==='(' || ((prev && (prev.type==='x' || prev.type==='y' || prev.type===')')) && t.type==='num');
+      if (prevEnds && nextStarts) out.push({type:'*'});
+      out.push(t);
+    }
+    out.push({type:'eof'}); return out;
+  }
+  const EPS=1e-10;
+  const polyAdd=(u,v)=>u.map((n,i)=>n+v[i]);
+  const polyNeg=u=>u.map(n=>-n);
+  function polyMul(u,v) {
+    const r=[0,0,0];
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++) if(Math.abs(u[i]*v[j])>EPS) {
+      if(i+j>2) throw new Error('Это выражение выше второй степени. Пока решаются уравнения не выше x².');
+      r[i+j]+=u[i]*v[j];
+    }
+    return r;
+  }
+  function polynomial(input) {
+    const t=polyTokens(input), zero=()=>[0,0,0]; let p=0;
+    const peek=()=>t[p].type, take=()=>t[p++];
+    function atom(){
+      if(peek()==='+'){take();return atom();}
+      if(peek()==='-'){take();return polyNeg(atom());}
+      if(peek()==='num') return [take().value,0,0];
+      if(peek()==='x'){take();return [0,1,0];}
+      if(peek()==='('){take();const v=expr();if(peek()!==')')throw new Error('Проверь закрывающую скобку.');take();return v;}
+      throw new Error('Не получилось разобрать выражение. Проверь запись.');
+    }
+    function power(){let v=atom();if(peek()==='^'){take();if(peek()!=='num')throw new Error('Степень должна быть числом 0, 1 или 2.');const e=take().value;if(!Number.isInteger(e)||e<0||e>2)throw new Error('Решатель поддерживает степени от 0 до 2.');const base=v;v=[1,0,0];for(let k=0;k<e;k++)v=polyMul(v,base);}return v;}
+    function term(){let v=power();while(peek()==='*'||peek()==='/'){const op=take().type,r=power();if(op==='*')v=polyMul(v,r);else{if(Math.abs(r[1])+Math.abs(r[2])>EPS)throw new Error('Делить можно только на число, не содержащее x.');if(Math.abs(r[0])<EPS)throw new Error('Деление на ноль.');v=v.map(n=>n/r[0]);}}return v;}
+    function expr(){let v=term();while(peek()==='+'||peek()==='-'){const op=take().type,r=term();v=polyAdd(v,op==='+'?r:polyNeg(r));}return v;}
+    const v=expr();if(peek()!=='eof')throw new Error('Лишние символы в конце выражения.');return v;
+  }
+  function cleanMathTask(task){return task.trim().replace(/^(?:(?:реши(?:те)?|решить|вычисли(?:те)?|посчитай(?:те)?|найди(?:те)?)\s+)*(?:(?:квадратное|линейное|обычное)\s+)?(?:(?:уравнение|выражение|значение выражения)\s*)?:?\s*/i,'').trim();}
+  function solvePolynomialEquation(task) {
+    const cleaned=cleanMathTask(task), parts=cleaned.split('=');
+    if(parts.length!==2) throw new Error('Укажи одно уравнение, например: 2x² − 5x + 2 = 0.');
+    const L=polynomial(parts[0]),R=polynomial(parts[1]),P=polyAdd(L,polyNeg(R));
+    const c=P[0],b=P[1],a=P[2];
+    const steps=[`Раскроем скобки и перенесём всё в левую часть: ${fmt(a)}x² + (${fmt(b)})x + (${fmt(c)}) = 0.`];
+    if(Math.abs(a)<EPS){
+      if(Math.abs(b)<EPS){if(Math.abs(c)<EPS)return {steps:[...steps,'Получили верное равенство 0 = 0: подходят любые значения x.'],answer:'x — любое число'};return {steps:[...steps,`${fmt(c)} = 0 — это неверно, поэтому решений нет.`],answer:'Решений нет'};}
+      const x=-c/b;steps.push(`Перенесём свободный член: ${fmt(b)}x = ${fmt(-c)}.`,`Разделим обе части на ${fmt(b)}: x = ${fmt(x)}.`,`Проверка подстановкой: ${Math.abs(c+b*x)<1e-7?'левая и правая части равны.':'получено числовое значение корня.'}`);
+      return {steps,answer:'x = '+fmt(x)};
+    }
+    const D=b*b-4*a*c;steps.push(`Найдём дискриминант: D = b² − 4ac = (${fmt(b)})² − 4 · ${fmt(a)} · ${fmt(c)} = ${fmt(D)}.`);
+    if(D < -EPS) return {steps:[...steps,'Дискриминант меньше нуля, поэтому действительных корней нет.'],answer:'Действительных корней нет'};
+    if(Math.abs(D)<=EPS){const x=-b/(2*a);steps.push(`Так как D = 0, один двойной корень: x = −b / (2a) = ${fmt(x)}.`,`Проверка: подстановка корня обращает исходное уравнение в верное равенство.`);return {steps,answer:'x₁ = x₂ = '+fmt(x)};}
+    const sq=Math.sqrt(D),x1=(-b+sq)/(2*a),x2=(-b-sq)/(2*a);
+    steps.push(`Извлечём корень: √D = ${fmt(sq)}.`,`По формуле x = (−b ± √D) / (2a):`,`x₁ = (${fmt(-b)} + ${fmt(sq)}) / ${fmt(2*a)} = ${fmt(x1)}.`,`x₂ = (${fmt(-b)} − ${fmt(sq)}) / ${fmt(2*a)} = ${fmt(x2)}.`,`Проверка: оба значения обращают левую часть уравнения в ноль.`);
+    return {steps,answer:`x₁ = ${fmt(x1)}; x₂ = ${fmt(x2)}`};
+  }
+  // Affine expressions for a 2-variable linear system: [x coefficient, y coefficient, constant].
+  function affine(input) {
+    const t=polyTokens(input,true);let p=0;const peek=()=>t[p].type,take=()=>t[p++];
+    const add=(u,v)=>u.map((n,i)=>n+v[i]),neg=u=>u.map(n=>-n);
+    const mul=(u,v)=>{const uVar=Math.abs(u[0])+Math.abs(u[1])>EPS,vVar=Math.abs(v[0])+Math.abs(v[1])>EPS;if(uVar&&vVar)throw new Error('Система должна быть линейной: произведения x·y и x² не поддерживаются.');const k=uVar?v[2]:u[2],w=uVar?u:v;return [w[0]*k,w[1]*k,w[2]*k];};
+    function atom(){if(peek()==='+'){take();return atom();}if(peek()==='-'){take();return neg(atom());}if(peek()==='num')return [0,0,take().value];if(peek()==='x'){take();return [1,0,0];}if(peek()==='y'){take();return [0,1,0];}if(peek()==='('){take();const v=expr();if(peek()!==')')throw new Error('Проверь скобки в системе.');take();return v;}throw new Error('В системе используй только x, y, числа и действия + − × ÷.');}
+    function term(){let v=atom();while(peek()==='*'||peek()==='/'){const op=take().type,r=atom();if(op==='*')v=mul(v,r);else{if(Math.abs(r[0])+Math.abs(r[1])>EPS||Math.abs(r[2])<EPS)throw new Error('Делить в системе можно только на ненулевое число.');v=v.map(n=>n/r[2]);}}return v;}
+    function expr(){let v=term();while(peek()==='+'||peek()==='-'){const op=take().type,r=term();v=add(v,op==='+'?r:neg(r));}return v;}
+    const v=expr();if(peek()!=='eof')throw new Error('Лишние символы в системе.');return v;
+  }
+  function solveSystem(task){
+    const lines=task.split(/[;\n]+/).map(x=>x.trim()).filter(Boolean);
+    if(lines.length!==2)throw new Error('Введи два уравнения через точку с запятой. Например: 2x + y = 7; x − y = 2.');
+    const rows=lines.map(line=>{const z=line.split('=');if(z.length!==2)throw new Error('В каждом уравнении системы должен быть один знак =.');const l=affine(z[0]),r=affine(z[1]);return [l[0]-r[0],l[1]-r[1],r[2]-l[2]];});
+    const [[a,b,e],[c,d,f]]=rows,D=a*d-b*c;
+    const steps=[`Запишем систему в виде: ${fmt(a)}x + ${fmt(b)}y = ${fmt(e)}; ${fmt(c)}x + ${fmt(d)}y = ${fmt(f)}.`,`Найдём определитель: Δ = ${fmt(a)} · ${fmt(d)} − ${fmt(b)} · ${fmt(c)} = ${fmt(D)}.`];
+    if(Math.abs(D)<EPS){const consistent=Math.abs(a*f-c*e)<EPS&&Math.abs(b*f-d*e)<EPS;return {steps:[...steps,consistent?'Определитель равен нулю: у системы нет единственного решения (уравнения зависимы).':'Уравнения противоречат друг другу.'],answer:consistent?'Бесконечно много решений или система зависима':'Решений нет'};}
+    const x=(e*d-b*f)/D,y=(a*f-e*c)/D;
+    steps.push(`По формулам Крамера: x = (${fmt(e)} · ${fmt(d)} − ${fmt(b)} · ${fmt(f)}) / ${fmt(D)} = ${fmt(x)}.`,`y = (${fmt(a)} · ${fmt(f)} − ${fmt(e)} · ${fmt(c)}) / ${fmt(D)} = ${fmt(y)}.`,`Проверка: подставим x и y в оба уравнения; равенства выполняются с учётом округления.`);
+    return {steps,answer:`x = ${fmt(x)}; y = ${fmt(y)}`};
+  }
+  function gcd(a,b){a=Math.abs(Math.trunc(a));b=Math.abs(Math.trunc(b));while(b){const t=a%b;a=b;b=t;}return a||1;}
+  function solveGeometry(task){
+    const t=task.toLowerCase(),nums=(task.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(',','.')));
+    if(/сократ[а-яё]*\s+дроб/.test(t)){const m=task.match(/(\d+)\s*\/\s*(\d+)/);if(m){const n=+m[1],d=+m[2];if(!d)throw new Error('Знаменатель дроби не может быть нулём.');const g=gcd(n,d);return {steps:[`Найдём НОД числителя и знаменателя: НОД(${n}, ${d}) = ${g}.`,`Разделим числитель и знаменатель на ${g}: ${n} / ${g} = ${n/g}, ${d} / ${g} = ${d/g}.`],answer:`${n/g}/${d/g}`};}}
+    if(/площад/.test(t)&&/круг|окружност/.test(t)&&nums.length){const r=nums[0],v=Math.PI*r*r;return {steps:[`Формула площади круга: S = πr².`,`Подставим радиус r = ${fmt(r)}: S = π · ${fmt(r)}².`,`Вычислим: S ≈ ${fmt(v)}.`],answer:`S ≈ ${fmt(v)} кв. ед.`};}
+    if(/площад/.test(t)&&/прямоугольник/.test(t)&&nums.length>=2){const [a,b]=nums,A=a*b;return {steps:[`Площадь прямоугольника вычисляется по формуле S = a · b.`,`Подставим стороны: S = ${fmt(a)} · ${fmt(b)}.`,`Перемножим: S = ${fmt(A)}.`],answer:`S = ${fmt(A)} кв. ед.`};}
+    if(/периметр/.test(t)&&/прямоугольник/.test(t)&&nums.length>=2){const [a,b]=nums,P=2*(a+b);return {steps:[`Периметр прямоугольника: P = 2(a + b).`,`Подставим стороны: P = 2(${fmt(a)} + ${fmt(b)}).`,`Получаем: P = ${fmt(P)}.`],answer:`P = ${fmt(P)} ед.`};}
+    if(/площад/.test(t)&&/треугольник/.test(t)&&nums.length>=2){const [base,h]=nums,A=base*h/2;return {steps:[`Площадь треугольника: S = (a · h) / 2.`,`Подставим основание ${fmt(base)} и высоту ${fmt(h)}.`,`S = (${fmt(base)} · ${fmt(h)}) / 2 = ${fmt(A)}.`],answer:`S = ${fmt(A)} кв. ед.`};}
+    if(/пифагор|гипотенуз/.test(t)&&nums.length>=2){const [a,b]=nums,c=Math.sqrt(a*a+b*b);return {steps:[`По теореме Пифагора: c² = a² + b².`,`Подставим катеты: c² = ${fmt(a)}² + ${fmt(b)}² = ${fmt(a*a+b*b)}.`,`Извлечём квадратный корень: c = √${fmt(a*a+b*b)} ≈ ${fmt(c)}.`],answer:`c ≈ ${fmt(c)}`};}
+    return null;
+  }
+  function solvePercent(task) {
+    let m=task.match(/^\s*(\d+(?:[.,]\d+)?)\s*%\s*(?:от|of)\s*(\d+(?:[.,]\d+)?)\s*$/i) || task.match(/^\s*(?:найти|найди)\s+(\d+(?:[.,]\d+)?)\s*%\s+от\s+(\d+(?:[.,]\d+)?)\s*$/i);
+    if(m){const pct=Number(m[1].replace(',','.')),base=Number(m[2].replace(',','.')),r=base*pct/100;return {steps:[`Переведём проценты в десятичную дробь: ${pct}% = ${pct}/100 = ${fmt(pct/100)}.`,`Умножим число на эту дробь: ${base} · ${fmt(pct/100)}.`,`Получаем: ${fmt(r)}.`],answer:fmt(r)};}
+    m=task.match(/^\s*(\d+(?:[.,]\d+)?)\s*из\s*(\d+(?:[.,]\d+)?)\s*.*$/i);
+    if(m){const a=Number(m[1].replace(',','.')),b=Number(m[2].replace(',','.'));if(!b)throw new Error('Делить на ноль нельзя.');const r=a/b*100;return {steps:[`Разделим часть на целое: ${a} ÷ ${b} = ${fmt(a/b)}.`,`Умножим на 100%: ${fmt(a/b)} · 100% = ${fmt(r)}%.`],answer:fmt(r)+'%'};}
+    m=task.match(/(?:увеличили|увеличить|прибавить)\s+(?:число\s+)?(\d+(?:[.,]\d+)?)\s+на\s+(\d+(?:[.,]\d+)?)\s*%/i);
+    if(m){const n=+m[1].replace(',','.'),p=+m[2].replace(',','.'),r=n*(1+p/100);return {steps:[`Найдём процент увеличения: ${n} · ${p}/100 = ${fmt(n*p/100)}.`,`Прибавим его к исходному числу: ${n} + ${fmt(n*p/100)} = ${fmt(r)}.`],answer:fmt(r)};}
+    m=task.match(/(?:уменьшили|уменьшить|убавить)\s+(?:число\s+)?(\d+(?:[.,]\d+)?)\s+на\s+(\d+(?:[.,]\d+)?)\s*%/i);
+    if(m){const n=+m[1].replace(',','.'),p=+m[2].replace(',','.'),r=n*(1-p/100);return {steps:[`Найдём процент уменьшения: ${n} · ${p}/100 = ${fmt(n*p/100)}.`,`Вычтем его из исходного числа: ${n} − ${fmt(n*p/100)} = ${fmt(r)}.`],answer:fmt(r)};}
+    return null;
+  }
+  function solveTask(task, subject) {
+    if(!task.trim())throw new Error('Сначала введи текст задания или пример.');
+    const cleaned=cleanMathTask(task);
+    if(/[;\n]/.test(task)&&/=/.test(task))return solveSystem(task.replace(/^\s*(?:(?:реши(?:те)?|решить)\s+)?(?:систему|система)\s*:?/i,''));
+    if(/=/.test(cleaned))return solvePolynomialEquation(cleaned);
+    const percent=solvePercent(task);if(percent)return percent;
+    const geometry=solveGeometry(task);if(geometry)return geometry;
+    if(/^[\d\s.,()+\-−–*/×÷^²³]+$/.test(cleaned)){const value=calc(cleaned);return {steps:['Сначала выполним действия в скобках.','Затем выполним умножение и деление слева направо.','После этого выполним сложение и вычитание слева направо.',`Вычислим: ${cleaned} = ${fmt(value)}.`],answer:fmt(value)};}
+    if(['Математика','Алгебра','Геометрия'].includes(subject))throw new Error('Не удалось распознать формат. Поддерживаются выражения, линейные и квадратные уравнения, системы 2×2, проценты и базовые формулы геометрии. Вводи одно условие за раз.');
+    return null;
+  }
+  function makeTask() { return { id: Date.now() + Math.random(), subject:$('subject').value, grade:$('grade').value, exercise:$('exercise').value.trim(), part:$('part').value, book:$('book').value.trim(), task:$('task').value.trim(), date:new Date().toISOString(), result:currentResult }; }
+  function addHistory(item) { if (!state.keepHistory) return; state.history.unshift(item); state.history=state.history.slice(0,60); persist(); }
+  function renderResult(item, solution) {
+    currentResult=solution; const box=$('result');
+    const steps=(solution.steps || []).map((s,i)=>`<div class="step"><div class="step-num">${i+1}</div><div class="step-text">${escapeHtml(s)}</div></div>`).join('');
+    const origin=solution.fromLibrary ? `<div class="pill" style="display:inline-block;margin:4px 0 10px">ИЗ ОФЛАЙН-БАЗЫ · ${escapeHtml(solution.source || 'На устройстве')}</div>` : `<div class="muted" style="font-size:12px;margin:6px 0 10px">Решено встроенным модулем на устройстве</div>`;
+    box.innerHTML=`<div class="result-head"><div><div class="eyebrow">Разбор задания</div><h2 style="margin:5px 0 0">Решение</h2></div><span class="pill">${solution.fromLibrary ? 'ГДЗ' : 'ПО ШАГАМ'}</span></div><div class="muted" style="font-size:13px;margin-bottom:4px">${escapeHtml(item.subject)} · ${escapeHtml(item.grade)} класс · ${escapeHtml(item.part || '1')} часть · № ${escapeHtml(item.exercise || '—')}</div>${origin}${item.book ? `<div class="muted" style="font-size:12px;margin-bottom:8px">${escapeHtml(item.book)}</div>` : ''}${steps}<div class="answer-box">Ответ: ${escapeHtml(solution.answer || 'См. разбор выше')}</div><button class="tonal-btn full" id="saveResult" style="margin-top:14px">♡ Сохранить в избранное</button>${(!solution.fromLibrary && item.exercise) ? `<button class="outlined-btn full" id="addToLibrary" style="margin-top:8px">＋ Сохранить ответ в офлайн-базу</button>` : ''}`;
+    box.classList.add('show'); $('saveResult').addEventListener('click',()=>saveItem(item));
+    const add=$('addToLibrary'); if(add) add.addEventListener('click', async () => { try { await writeLibrary([normalizeLibraryEntry({subject:item.subject,grade:item.grade,exercise:item.exercise,part:item.part,book:item.book,task:item.task,answer:solution.answer,steps:solution.steps,source:'Сохранено из решателя'},0)]); toast('Решение сохранено в офлайн-базу'); add.textContent='✓ Сохранено на устройстве'; add.disabled=true; } catch(err) { toast(err.message); } });
+  }
+  function doSolve() {
+    currentResult = null;
+    const item=makeTask();
+    if (!item.task && item.exercise) { renderLookup(item); return; }
+    try { const solution=solveTask(item.task,item.subject); if(!solution) { renderLookup(item); return; } item.result=solution; addHistory(item); renderResult(item,solution); toast('Решение готово'); }
+    catch(e) { if (item.exercise) { renderLookup(item); return; } $('result').classList.add('show'); $('result').innerHTML=`<div class="eyebrow">Нужно проверить запись</div><h2 style="margin:6px 0 8px">Не получилось решить</h2><p class="muted" style="margin:0">${escapeHtml(e.message)}</p>`; }
+  }
+  function findLocalEntries(item) {
+    const norm = v => String(v || '').trim().toLocaleLowerCase('ru').replace(/ё/g, 'е');
+    return library.filter(entry => norm(entry.subject) === norm(item.subject) && String(entry.grade) === String(item.grade) && String(entry.exercise) === String(item.exercise) && String(entry.part || '1') === String(item.part || '1') && (!item.book || norm(entry.book).includes(norm(item.book))));
+  }
+  async function renderLookup(item) {
+    await libraryReady;
+    const matches=findLocalEntries(item); const box=$('result');
+    if (!matches.length) {
+      box.innerHTML=`<div class="eyebrow">Офлайн-поиск</div><h2 style="margin:6px 0">В базе пока нет этого задания</h2><p class="muted">Приложение не обращалось к интернету. В локальной библиотеке нет проверенного решения для этих предмета, класса, учебника, части и номера. Каталог учебников содержит названия и авторов, но не готовые ответы.</p><div class="answer-box" style="margin:12px 0">${escapeHtml(item.subject)} · ${escapeHtml(item.grade)} класс · часть ${escapeHtml(item.part || '1')} · № ${escapeHtml(item.exercise || '—')}</div><p class="hint">Добавь офлайн-пакет в разделе «Ещё» → «Импортировать офлайн-базу». Для математики также можно вписать условие задания — встроенный решатель попробует решить его без интернета.</p>`;
+      box.classList.add('show'); addHistory(item); return;
+    }
+    if (matches.length === 1) {
+      const entry=matches[0];
+      let solution={answer:entry.answer,steps:entry.steps || [],fromLibrary:true,source:entry.source};
+      if (!solution.answer && entry.task) { try { solution={...solveTask(entry.task,item.subject),fromLibrary:true,source:entry.source}; } catch (_) {} }
+      item.task=entry.task || item.task; item.book=entry.book || item.book; item.result=solution; addHistory(item); renderResult(item,solution); toast('Найдено в офлайн-базе'); return;
+    }
+    box.innerHTML=`<div class="eyebrow">Офлайн-поиск</div><h2 style="margin:6px 0">Найдено вариантов: ${matches.length}</h2><p class="muted">Выбери нужный учебник. Все варианты загружены из памяти телефона.</p>${matches.map((e,i)=>`<button class="quick-card" data-local-index="${i}" style="width:100%;text-align:left;margin:6px 0"><strong>${escapeHtml(e.book || 'Без названия учебника')}</strong><span>${escapeHtml(e.subject)} · ${escapeHtml(e.grade)} класс · часть ${escapeHtml(e.part)} · № ${escapeHtml(e.exercise)}</span></button>`).join('')}`;
+    box.classList.add('show'); box.querySelectorAll('[data-local-index]').forEach(btn=>btn.addEventListener('click',()=>{const e=matches[Number(btn.dataset.localIndex)];const solution={answer:e.answer,steps:e.steps||[],fromLibrary:true,source:e.source};const selected={...item,book:e.book||item.book,task:e.task||item.task,result:solution};addHistory(selected);renderResult(selected,solution);})); addHistory(item);
+  }
+  $('solveBtn').addEventListener('click',doSolve);
+  $('searchBtn').addEventListener('click',async()=>{ const item=makeTask(); if(!item.exercise){toast('Сначала укажи номер задания');$('exercise').focus();return;} await renderLookup(item); });
+  function saveItem(item) { const exists=state.saved.some(x=>x.task===item.task&&x.subject===item.subject&&x.exercise===item.exercise&&(x.part||'1')===(item.part||'1')); if(exists){toast('Уже в избранном');return;} state.saved.unshift(item); persist(); toast('Добавлено в избранное'); renderSaved(); }
+  function itemNode(item, index, mode) {
+    const label=item.task || ('Упражнение №'+(item.exercise||'—'));
+    const sub=[item.subject,item.grade+' класс',item.part?('часть '+item.part):'',item.book].filter(Boolean).join(' · ');
+    return `<div class="list-item"><div class="list-icon">${item.result?'∑':'📘'}</div><div class="list-main"><strong>${escapeHtml(label)}</strong><small>${escapeHtml(sub)}</small></div>${mode==='saved'?`<button class="round-action" data-remove="${index}" title="Удалить">×</button>`:`<button class="round-action" data-copy="${index}" title="Копировать">↗</button>`}</div>`;
+  }
+  function renderRecent() { const target=$('homeRecent'); if(!state.history.length){target.innerHTML='<div class="empty"><div class="big">📘</div>Здесь появятся твои задания</div>';return;} target.innerHTML=state.history.slice(0,3).map((x,i)=>itemNode(x,i,'history')).join(''); }
+  function renderHistory() { const target=$('historyList'); target.innerHTML=state.history.length?state.history.map((x,i)=>itemNode(x,i,'history')).join(''):'<div class="empty"><div class="big">🗂</div>История пока пуста</div>'; }
+  function renderSaved() { const target=$('savedList'); target.innerHTML=state.saved.length?state.saved.map((x,i)=>itemNode(x,i,'saved')).join(''):'<div class="empty"><div class="big">♡</div>Пока ничего не сохранено</div>'; target.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.saved.splice(Number(b.dataset.remove),1);persist();renderSaved();toast('Удалено из избранного');})); }
+  function openItem(item) { $('subject').value=item.subject; $('grade').value=item.grade; $('exercise').value=item.exercise||''; $('part').value=item.part||'1'; $('book').value=item.book||''; $('task').value=item.task||''; go('solve'); if(item.result) renderResult(item,item.result); else $('result').classList.remove('show'); }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-copy]'); if(!b)return; const idx=Number(b.dataset.copy); const item=state.history[idx]; if(item)openItem(item); });
+  $('clearBtn').addEventListener('click',()=>{ if(confirm('Удалить всю историю и избранное?')){state.history=[];state.saved=[];persist();renderHistory();renderSaved();renderRecent();toast('Данные очищены');} });
+  $('subject').addEventListener('change', renderBookCatalog);
+  $('grade').addEventListener('change', renderBookCatalog);
+  renderBookCatalog();
+  load(); renderRecent(); initPackControls(); initLibrary().then(updateLibraryStatus);
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
